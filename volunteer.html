@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Volunteer | anaCalypto</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .volunteer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        .v-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+            transition: 0.3s;
+        }
+        .v-card:hover { transform: translateY(-5px); }
+        .status-msg {
+            display: none;
+            color: #27ae60;
+            font-weight: bold;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        .signup-btn.done {
+            background: #27ae60 !important;
+            cursor: default;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><a href="index.html"><span>ana</span><h1>Calypto</h1></a></div>
+            <ul id="navbar-items">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse/index.html">Directory</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="volunteer.html" style="color: var(--accent);">Volunteer</a></li>
+                <li><a href="suggest.html">Suggest</a></li>
+                <li><a href="login.html" class="login-btn">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="container">
+        <h1 style="margin-top:40px;">Volunteer Opportunities</h1>
+        <p>Give back to the Wilmington community through these local programs.</p>
+
+        <div class="volunteer-grid">
+            <div class="v-card">
+                <span style="font-size: 0.8rem; color: #888;">Food Security</span>
+                <h3 style="margin: 10px 0;">Food Sort Night</h3>
+                <p>Food Bank of Delaware | 4:00 PM</p>
+                <button class="cta-primary signup-btn" style="margin-top:15px;" onclick="handleVolunteer(this)">Sign Up</button>
+                <p class="status-msg">✓ You are registered! Check your email for details.</p>
+            </div>
+
+            <div class="v-card">
+                <span style="font-size: 0.8rem; color: #888;">Mentorship</span>
+                <h3 style="margin: 10px 0;">Youth Coding Mentor</h3>
+                <p>Teen Warehouse | 5:30 PM</p>
+                <button class="cta-primary signup-btn" style="margin-top:15px;" onclick="handleVolunteer(this)">Sign Up</button>
+                <p class="status-msg">✓ Application sent! They will contact you shortly.</p>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function handleVolunteer(btn) {
+            btn.innerText = "Signed Up!";
+            btn.classList.add('done');
+            btn.disabled = true;
+            // Show the specific status message for this card
+            btn.nextElementSibling.style.display = "block";
+        }
+    </script>
+</body>
+</html>

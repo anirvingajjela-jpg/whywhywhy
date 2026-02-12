@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tickets | anaCalypto</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .ticket-header { background: var(--primary); color: white; padding: 40px 20px; text-align: center; border-radius: 0 0 30px 30px; }
+        .ticket-info-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; margin-top: 40px; }
+        .policy-card, .wallet-card { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .wallet-card { border-top: 5px solid var(--accent); height: fit-content; }
+        .active-ticket { background: #f8fafc; border: 2px dashed #cbd5e0; padding: 20px; border-radius: 10px; text-align: center; margin-top: 15px; }
+        @media (max-width: 800px) { .ticket-info-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo"><a href="index.html"><span>ana</span><h1>Calypto</h1></a></div>
+            <ul id="navbar-items">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="browse/index.html">Directory</a></li>
+                <li><a href="events.html">Events</a></li>
+                <li><a href="volunteer.html">Volunteer</a></li>
+                <li><a href="tickets.html" style="color: var(--accent);">Tickets</a></li>
+                <li><a href="suggest.html">Suggest</a></li>
+                <li><a href="login.html" class="login-btn">Login</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <div class="ticket-header">
+        <h1>Your Digital Ticket</h1>
+        <p>Keep this page open for entry at the event.</p>
+    </div>
+
+    <main class="container">
+        <div class="ticket-info-grid">
+            <div class="policy-card">
+                <h2>Ticketing Info</h2>
+                <p style="margin-top:15px; color:#666;">All tickets are digital. If you don't see your ticket on the right, please ensure you have selected an event from our Events page.</p>
+                <h4 style="margin-top:25px;">Entry Rules:</h4>
+                <ul style="margin-top:10px; line-height:1.8; color:#444;">
+                    <li>Arrive 15 minutes before the start time.</li>
+                    <li>Have your QR code ready for scanning.</li>
+                    <li>Tickets are non-transferable.</li>
+                </ul>
+            </div>
+
+            <div class="wallet-card" id="wallet">
+                <h3>My Wallet</h3>
+                <div id="ticket-content">
+                    <p style="color: #718096; margin-top: 20px;">No active tickets found.</p>
+                    <a href="events.html" style="display:inline-block; margin-top:10px; color:var(--accent);">Go back to Events</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // Get Event Name from URL
+        const params = new URLSearchParams(window.location.search);
+        const eventName = params.get('event');
+
+        if (eventName) {
+            const ticketSlot = document.getElementById('ticket-content');
+            ticketSlot.innerHTML = `
+                <div class="active-ticket">
+                    <span style="font-size: 0.7rem; font-weight: bold; color: var(--accent);">OFFICIAL TICKET</span>
+                    <h2 style="margin: 10px 0; font-size: 1.2rem;">${decodeURIComponent(eventName)}</h2>
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=anaCalypto-${eventName}" alt="QR Code" style="margin: 15px 0;">
+                    <p style="font-size: 0.8rem; color: #4a5568;">Wilmington, DE</p>
+                </div>
+                <button onclick="window.print()" style="margin-top:15px; width:100%; padding:10px; cursor:pointer; background:#eee; border:none; border-radius:5px;">Print to PDF</button>
+            `;
+        }
+    </script>
+</body>
+</html>
